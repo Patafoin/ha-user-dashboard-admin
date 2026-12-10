@@ -1,7 +1,8 @@
 // User Dashboard Admin — turns the frontend's native kiosk mode on for users
 // whose rule asks for it. The server decides (kiosk/subscribe answers for the
 // connection's own user); this module only relays the answer to the frontend
-// through its `hass-kiosk-mode` event. No DOM is touched.
+// through its `hass-kiosk-mode` event, and keeps it on if something else (the
+// iOS Companion App) switches it off. No DOM is touched.
 
 const DOMAIN = "user_dashboard_admin";
 
@@ -17,6 +18,15 @@ async function start() {
 
   const { conn } = await window.hassConnection;
   let enabled = false;
+  // The iOS Companion App syncs its own kiosk setting on every (re)connection
+  // (kiosk_mode/set, relayed as hass-kiosk-mode): {enable: false} when its
+  // kiosk is off. While this user's rule asks for kiosk, switch it back on,
+  // after the frontend has handled the event.
+  window.addEventListener("hass-kiosk-mode", (ev) => {
+    if (enabled && ev.detail?.enable === false) {
+      setTimeout(() => enabled && setKiosk(true), 0);
+    }
+  });
   await conn.subscribeMessage(
     (event) => {
       // Only ever switch off what this module switched on (add-on panels
