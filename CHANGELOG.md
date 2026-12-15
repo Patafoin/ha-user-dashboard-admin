@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-15
+
+### Security
+
+- The kiosk switches only obey administrators (and automations or scripts started by Home Assistant itself). Home Assistant lets every user call switch actions, so a user who is not an administrator could turn their own kiosk mode off, or change another user's.
+- A dashboard button that flips a kiosk switch now only works for administrators. To let someone leave kiosk mode, keep going through an automation (see the README example): automations still can.
+
 ## [1.0.2] - 2026-12-10
 
 ### Fixed

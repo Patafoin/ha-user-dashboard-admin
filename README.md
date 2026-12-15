@@ -33,7 +33,7 @@ User Dashboard Admin lets the administrator do it from one console:
   | **Not managed** | The integration does not touch this user. |
 
 - **Kiosk mode** per user: no sidebar, no menu button, no Search or Edit buttons. The header (title and view tabs) stays.
-- A **kiosk switch per user** (`switch.user_dashboard_admin_kiosk_<user>`), to turn kiosk mode on and off from automations or a dashboard.
+- A **kiosk switch per user** (`switch.user_dashboard_admin_kiosk_<user>`), to turn kiosk mode on and off from automations or a dashboard. Only administrators, and automations, can flip it: a user in kiosk mode cannot switch it off themselves.
 - **Safeguards for administrators**: an administrator always keeps *Settings* and this console in their sidebar, and cannot be put in kiosk mode.
 - A **Security** box on every card: whether the account is an administrator, which dashboards are really locked (*admin only*), and which hidden dashboards remain reachable by URL.
 - **Copy from…** another user, **Re-apply now**, **Stop managing**.

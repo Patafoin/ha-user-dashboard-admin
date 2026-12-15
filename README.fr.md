@@ -33,7 +33,7 @@ User Dashboard Admin permet à l'administrateur de le faire depuis une seule con
   | **Non géré** | L'intégration ne touche pas à cet utilisateur. |
 
 - **Mode kiosque** par utilisateur : pas de barre latérale, pas de bouton menu, pas de boutons Rechercher ni Modifier. L'en-tête (titre et onglets des vues) reste affiché.
-- Un **interrupteur kiosque par utilisateur** (`switch.user_dashboard_admin_kiosque_<utilisateur>`), pour activer ou couper le kiosque depuis une automatisation ou un dashboard.
+- Un **interrupteur kiosque par utilisateur** (`switch.user_dashboard_admin_kiosque_<utilisateur>`), pour activer ou couper le kiosque depuis une automatisation ou un dashboard. Seuls les administrateurs, et les automatisations, peuvent le basculer : un utilisateur en kiosque ne peut pas le couper lui-même.
 - **Garde-fous pour les administrateurs** : un administrateur garde toujours *Paramètres* et cette console dans sa barre latérale, et ne peut pas être mis en kiosque.
 - Un encart **Sécurité** sur chaque fiche : compte administrateur ou non, dashboards vraiment verrouillés (*admin uniquement*), dashboards masqués mais accessibles par leur URL.
 - **Copier depuis…** un autre utilisateur, **Réappliquer maintenant**, **Ne plus gérer**.

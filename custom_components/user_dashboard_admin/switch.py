@@ -7,7 +7,7 @@ from typing import Any
 from homeassistant.auth.models import User
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import ServiceValidationError, Unauthorized
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -64,6 +64,13 @@ class KioskSwitch(SwitchEntity):
             self.async_write_ha_state()
 
     async def _async_set(self, enable: bool) -> None:
+        # Home Assistant lets any user call switch services: without this check a
+        # non-admin could leave their own kiosk, or change another user's.
+        # Automations and scripts started by Home Assistant itself carry no user.
+        if (context := self._context) is not None and context.user_id:
+            user = await self.hass.auth.async_get_user(context.user_id)
+            if user is None or not user.is_admin:
+                raise Unauthorized(context=context, entity_id=self.entity_id)
         try:
             await self._manager.async_set_kiosk(self._user_id, enable)
         except RuleRejected as err:

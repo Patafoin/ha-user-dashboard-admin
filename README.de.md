@@ -33,7 +33,7 @@ Mit User Dashboard Admin erledigt der Administrator das in einer einzigen Konsol
   | **Nicht verwaltet** | Die Integration ändert bei diesem Benutzer nichts. |
 
 - **Kioskmodus** pro Benutzer: keine Seitenleiste, keine Menütaste, keine Schaltflächen Suchen und Bearbeiten. Die Kopfzeile (Titel und Ansichts-Tabs) bleibt.
-- Ein **Kiosk-Schalter pro Benutzer** (`switch.user_dashboard_admin_kiosk_<benutzer>`), um den Kioskmodus per Automatisierung oder Dashboard ein- und auszuschalten.
+- Ein **Kiosk-Schalter pro Benutzer** (`switch.user_dashboard_admin_kiosk_<benutzer>`), um den Kioskmodus per Automatisierung oder Dashboard ein- und auszuschalten. Nur Administratoren und Automatisierungen können ihn umlegen: ein Benutzer im Kioskmodus kann ihn nicht selbst ausschalten.
 - **Schutz für Administratoren**: Ein Administrator behält immer *Einstellungen* und diese Konsole in seiner Seitenleiste und kann nicht in den Kioskmodus versetzt werden.
 - Ein Feld **Sicherheit** auf jeder Karte: ob das Konto Administrator ist, welche Dashboards wirklich gesperrt sind (*Nur Administratoren*) und welche ausgeblendeten Dashboards über ihre URL erreichbar bleiben.
 - **Kopieren von…** einem anderen Benutzer, **Jetzt erneut anwenden**, **Nicht mehr verwalten**.

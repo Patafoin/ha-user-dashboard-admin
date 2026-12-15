@@ -10,8 +10,8 @@ from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from custom_components.user_dashboard_admin.const import DOMAIN
 from custom_components.user_dashboard_admin.manager import RuleRejected
 from homeassistant.components.frontend.storage import async_user_store
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.core import Context, HomeAssistant
+from homeassistant.exceptions import ServiceValidationError, Unauthorized
 from homeassistant.util import dt as dt_util
 
 EMMA_RULE = {
@@ -151,6 +151,37 @@ async def test_kiosk_switch(hass: HomeAssistant, emma, admin, entry) -> None:
             "switch", "turn_on", {"entity_id": admin_switch}, blocking=True
         )
     assert hass.states.get(admin_switch).state == "off"
+
+
+async def test_kiosk_switch_needs_an_admin(hass: HomeAssistant, emma, admin, entry) -> None:
+    """A non-admin can neither leave their own kiosk nor touch another user's (switch services)."""
+    switches = {
+        state.attributes["friendly_name"]: state.entity_id
+        for state in hass.states.async_all("switch")
+    }
+    emma_switch = switches["User Dashboard Admin Kiosk Emma"]
+    await hass.services.async_call("switch", "turn_on", {"entity_id": emma_switch}, blocking=True)
+
+    for service in ("turn_off", "toggle"):
+        with pytest.raises(Unauthorized):
+            await hass.services.async_call(
+                "switch",
+                service,
+                {"entity_id": emma_switch},
+                blocking=True,
+                context=Context(user_id=emma.id),
+            )
+    assert hass.states.get(emma_switch).state == "on"
+
+    # an administrator, or an automation (no user), still can
+    await hass.services.async_call(
+        "switch",
+        "turn_off",
+        {"entity_id": emma_switch},
+        blocking=True,
+        context=Context(user_id=admin.id),
+    )
+    assert hass.states.get(emma_switch).state == "off"
 
 
 async def test_admin_panel_registered(hass: HomeAssistant, entry) -> None:

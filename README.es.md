@@ -33,7 +33,7 @@ User Dashboard Admin permite al administrador hacerlo desde una sola consola:
   | **No gestionado** | La integración no toca a este usuario. |
 
 - **Modo quiosco** por usuario: sin barra lateral, sin botón de menú, sin botones Buscar ni Editar. La cabecera (título y pestañas de las vistas) sigue visible.
-- Un **interruptor de quiosco por usuario** (`switch.user_dashboard_admin_quiosco_<usuario>`), para activar o desactivar el modo quiosco desde automatizaciones o un panel.
+- Un **interruptor de quiosco por usuario** (`switch.user_dashboard_admin_quiosco_<usuario>`), para activar o desactivar el modo quiosco desde automatizaciones o un panel. Solo los administradores, y las automatizaciones, pueden cambiarlo: un usuario en modo quiosco no puede desactivarlo por sí mismo.
 - **Protecciones para administradores**: un administrador siempre conserva *Ajustes* y esta consola en su barra lateral, y no puede ponerse en modo quiosco.
 - Un recuadro **Seguridad** en cada ficha: si la cuenta es de administrador, qué paneles están realmente bloqueados (*solo administradores*) y qué paneles ocultos siguen siendo accesibles por su URL.
 - **Copiar de…** otro usuario, **Volver a aplicar ahora**, **Dejar de gestionar**.
